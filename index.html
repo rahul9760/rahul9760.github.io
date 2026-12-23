@@ -10,9 +10,9 @@
 /* ===== EDIT ONLY THIS PART =====
    Fill in what you want to show. Anything left empty stays hidden. */
 const CONFIG = {
-  email: "",        // "name@gmail.com"
-  linkedin: "",     // "https://www.linkedin.com/in/..."
-  github: "",       // "https://github.com/..."
+  email: "rahul9760.rs@gmail.com",
+  linkedin: "https://www.linkedin.com/in/rahul-singh-dangwal-3822a8116",
+  github: "https://github.com/rahul9760",
   resume: "",       // "resume.pdf" (upload the PDF next to this file)
 };
 /* ================================ */
@@ -44,37 +44,27 @@ h1 span{display:inline-block}
 .links:empty{display:none}
 .links a{padding:10px 18px;border:2px solid var(--text);text-decoration:none;font-weight:600}
 .links a:first-child,.links a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-/* editor + host */
-.editor{background:var(--panel);border:2px solid var(--line);border-bottom:0;padding:14px 16px;font:400 .9rem/1.65 var(--code);height:calc(5*1.65*.9rem + 30px);white-space:pre;overflow:hidden}
-.editor div{height:1.65em}
-.kw{color:var(--rose)}.fn{color:var(--sky)}.st{color:var(--mint)}
-.caret{display:inline-block;width:.55em;height:1.1em;background:var(--gold);vertical-align:-.2em;animation:blink 1s steps(2) infinite}
-.done .caret{display:none}
-@keyframes blink{50%{opacity:0}}
-.host{position:relative;border:2px solid var(--line);display:grid;gap:4px;padding:4px;grid-template-columns:3fr 2fr;grid-template-areas:"nav nav" "lessons progress" "lessons pay"}
-.slot{outline:1px dashed var(--line);outline-offset:-1px;min-width:0;display:grid}
-.mod{color:var(--ink);padding:14px 16px 16px;min-height:118px;min-width:0;display:flex;flex-direction:column;gap:10px;visibility:hidden;opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--t))}
-.mod.in{visibility:visible;opacity:1;transform:none;transition:transform .6s var(--snap),opacity .2s}
-.mod header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
-.mod header button{background:none;border:0;padding:4px 0;font-size:.9rem;text-decoration:underline;text-underline-offset:.2em}
-.mod :focus-visible{outline-color:var(--ink)}
-#m-nav{background:var(--mint);min-height:0;--x:0;--y:-90px;--t:-3deg}
-#m-lessons{background:var(--sky);--x:-120px;--y:40px;--t:-6deg}
-#m-progress{background:var(--gold);--x:120px;--y:-30px;--t:7deg}
-#m-pay{background:var(--rose);--x:90px;--y:110px;--t:-8deg}
-#m-nav.down,#m-lessons.down,#m-progress.down,#m-pay.down{color:var(--text);background:repeating-linear-gradient(135deg,var(--bg) 0 9px,#223a50 9px 11px)}
-.down :focus-visible{outline-color:var(--gold)}
-.mod.down .out{background:var(--bg);padding:4px 8px;align-self:start}
-.anim .mod.crash{animation:crash .45s linear}
-@keyframes crash{15%{transform:translate(-7px,2px) rotate(-1.5deg)}35%{transform:translate(8px,-3px) rotate(1.5deg)}55%{transform:translate(-5px,3px) rotate(-1deg)}75%{transform:translate(4px)}}
-.lesson{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #10202f40;cursor:pointer;line-height:1.3}
-.lesson input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin:0;color-scheme:light}
-.big{font-size:2.3rem;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
-.bar{height:10px;border:2px solid var(--ink);margin-top:10px}
-.bar i{display:block;height:100%;background:var(--ink)}
-.pay{border:2px solid var(--ink);background:#fff;color:var(--ink);padding:6px 14px;font-weight:600;margin-top:8px}
-.packet{position:absolute;left:-8px;top:-8px;width:16px;height:16px;background:#fff;border:3px solid var(--ink);z-index:2;pointer-events:none}
-.under{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-top:12px;color:var(--soft);min-height:3.4em}
+/* system diagram */
+.flows{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.flows button{background:var(--panel);border:2px solid var(--line);padding:10px 8px;font-weight:650;line-height:1.25}
+.flows button:hover{border-color:var(--c)}
+.flows button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--ink)}
+.board{border:2px solid var(--line);border-top:0;background:var(--panel);padding:16px 16px 14px}
+#sys{display:block;width:100%;max-width:520px;margin:auto;overflow:visible}
+#sys text{fill:var(--text);font-size:17px;font-weight:650;text-anchor:middle}
+#sys .sub{font-size:14.5px;font-weight:450}
+#sys .edge{fill:none;stroke:var(--line);stroke-width:3}
+#sys .trail{fill:none;stroke:var(--c);stroke-width:5}
+#sys .shell{fill:none;stroke:var(--line);stroke-width:2}
+#sys .node{transform-box:fill-box;transform-origin:center}
+#sys .node rect{fill:var(--bg);stroke:var(--line);stroke-width:2;transition:fill .25s,stroke .25s}
+#sys .node.hot rect{fill:var(--c);stroke:var(--c)}
+#sys .node.hot text{fill:var(--ink)}
+.anim #sys .node{animation:land .6s var(--snap) both;animation-delay:calc(300ms + var(--i)*90ms)}
+@keyframes land{from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+#sys .packet{fill:#fff;stroke:var(--ink);stroke-width:3}
+#caption{margin-top:12px;min-height:3.2em;font-weight:600}
+.under{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-top:10px;color:var(--soft);min-height:3.2em}
 .under button{flex:none;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.2em;color:var(--text)}
 /* sections */
 section.row{padding-top:56px;padding-bottom:56px}
@@ -93,10 +83,21 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:700}
 .skills{margin:0;display:grid;grid-template-columns:240px 1fr;gap:18px 40px}
 .skills dt{font-weight:700;padding-top:5px}
 .skills dd{margin:0;display:flex;flex-wrap:wrap;gap:8px}
-.skills dd span{background:var(--c);color:var(--ink);font-weight:600;padding:5px 12px}
+.skills{position:relative}
+.skills dd span{--fill:0%;--s:1;--mx:0px;--my:0px;--tilt:0deg;position:relative;cursor:default;border:2px solid var(--c);font-weight:600;padding:5px 13px;
+  background:linear-gradient(var(--c),var(--c)) no-repeat 0 0/var(--fill) 100%,var(--panel);
+  transform:perspective(500px) translate(var(--mx),var(--my)) scale(var(--s)) rotateX(var(--tilt));
+  transition:transform .22s ease-out,background-size .28s ease-out,color .2s,opacity .2s,box-shadow .2s}
 .skills dd span::first-letter{text-transform:uppercase}
-.anim .skills dd span{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r));transition:transform .6s var(--snap),opacity .2s;transition-delay:calc(var(--i)*55ms)}
-.anim .skills dd.on span{opacity:1;transform:none}
+.skills dd span.hot{--fill:100%;color:var(--ink);z-index:2;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 28%,transparent),0 14px 26px #0007}
+.skills.busy dd span:not(.hot){opacity:.62}
+.skills.busy dd.here span:not(.hot){opacity:1}
+.skills dt{transition:color .2s}
+.skills dt.here{color:var(--c)}
+.anim .skills dd:not(.on) span{--fill:100%;opacity:0;transform:perspective(500px) translate(var(--dx),var(--dy)) rotateX(80deg) rotate(var(--r)) scale(.5)}
+.anim .skills dd.on:not(.ready) span{--fill:100%;color:var(--ink);transition:transform .75s var(--snap),opacity .2s;transition-delay:calc(var(--i)*80ms)}
+#tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;background:var(--text);color:var(--ink);font-size:.92rem;font-weight:600;line-height:1.3;padding:6px 11px;white-space:nowrap;opacity:0;transition:opacity .15s}
+#tip.show{opacity:1}
 .contact>p{max-width:56ch;font-size:1.25rem;line-height:1.5}
 .term{margin-top:32px;background:var(--panel);border:2px solid var(--line);font:400 .95rem/1.6 var(--code)}
 #out{padding:16px 18px 0;height:270px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -107,7 +108,7 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:700}
 .keys button{background:none;border:1px solid var(--soft);padding:4px 12px}
 .keys button:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:16px;padding-bottom:56px}.job,.skills{grid-template-columns:minmax(0,1fr)}.skills{gap:8px}.skills dd{margin-bottom:16px}}
-@media(max-width:480px){.host{grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "lessons" "progress" "pay"}#log{padding-left:48px}.editor{font-size:.8rem;height:calc(5*1.65*.8rem + 30px)}}
+@media(max-width:480px){#log{padding-left:48px}.board{padding:12px 10px}#caption{min-height:4.8em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -115,7 +116,7 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:700}
 <div class="setup" id="setup" hidden>Setup: add your email and links in the CONFIG block at the top of index.html. This bar then disappears.</div>
 <div class="stage"><canvas id="tiles" aria-hidden="true"></canvas>
 <header class="wrap top"><strong>Rahul Singh Dangwal</strong>
-<nav aria-label="Main"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></header>
+<nav aria-label="Main"><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></header>
 <div class="wrap hero">
   <div>
     <h1>I build large React apps from small, independent parts.</h1>
@@ -123,9 +124,9 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:700}
     <div class="links" data-links></div>
   </div>
   <div>
-    <div class="editor" id="editor" aria-hidden="true"></div>
-    <div class="host" id="host" role="group" aria-label="Demo: a course page made of four independent modules"></div>
-    <div class="under"><p id="say" role="status">Try it: tick a lesson, or break a module. The others keep working.</p><button id="replay">Replay</button></div>
+    <div class="flows" id="flows" role="group" aria-label="Choose a flow"></div>
+    <div class="board"><svg id="sys" viewBox="0 0 460 424" aria-hidden="true"></svg><p id="caption"></p></div>
+    <div class="under"><p id="proof"></p><button id="pause">Pause</button></div>
   </div>
 </div></div>
 <main>
@@ -138,15 +139,6 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:700}
 <div class="job"><div><h3>Esferasoft Solutions</h3><span>Web Developer</span><span>September 2018 to December 2019</span></div>
 <div><p>I developed client web and mobile applications using React, Angular, Ionic, Node.js, PHP, Laravel, Moodle and MySQL, including payment and API integrations.</p></div></div>
 </div></section>
-
-<section class="wrap row" id="projects"><h2>Projects</h2>
-<!-- PROJECT: ApnaCircle. Delete this block to hide it. -->
-<div class="job"><div><h3>ApnaCircle</h3><span>Personal project, in development</span></div>
-<div><p>A local community and marketplace app, where people can follow social posts and find nearby shops and businesses. The mobile app is in React Native, with a web admin panel.</p></div></div>
-<!-- END PROJECT -->
-<div class="job"><div><h3>Module isolation demo</h3><span>The course page at the top of this site</span></div>
-<div><p>Four modules mount into one host and communicate through shared state and events. When a module fails to load, the host shows a fallback in its place and the rest of the page keeps running. Written in plain JavaScript with no dependencies.</p></div></div>
-</section>
 
 <section class="wrap row" id="skills"><h2>Skills</h2><dl class="skills">
 <dt>Frontend</dt><dd style="--c:var(--sky)"><span>React.js</span><span>TypeScript</span><span>JavaScript (ES6+)</span><span>Angular</span><span>HTML5</span><span>CSS3</span></dd>
@@ -186,96 +178,89 @@ $("#setup").hidden=links.length>0;
 {const h=$("h1"),words=h.textContent.split(" ");h.textContent="";
 words.forEach((w,i)=>{const x=document.createElement("span");x.textContent=w;x.style.cssText=`--i:${i};--dx:${rand(-40,40)}px;--r:${rand(-14,14)}deg`;h.append(x," ")})}
 
-// ---- Module demo ----
-// The host mounts each module, isolates load failures, and shares state and events
-const bus=new EventTarget(),state={done:[true,false,false]};
-const lessons=["Components and props","State and events","Splitting an app into modules"];
-const modules={
-  nav:{name:"Navigation",mount:el=>{el.textContent="React foundations, a sample course"}},
-  lessons:{name:"Lessons",mount:el=>{lessons.forEach((title,i)=>{
-    const l=document.createElement("label");l.className="lesson";
-    const c=document.createElement("input");c.type="checkbox";c.checked=state.done[i];
-    c.onchange=async()=>{state.done[i]=c.checked;await sendPacket(c);bus.dispatchEvent(new Event("lesson"))};
-    l.append(c,title);el.append(l)})}},
-  progress:{name:"Progress",mount:(el,signal)=>{
-    el.innerHTML='<div class="big"></div><div class="bar"><i></i></div>';
-    let shown=0,run=0;
-    const paint=p=>{shown=p;el.querySelector(".big").textContent=Math.round(p)+"%";el.querySelector("i").style.width=p+"%"};
-    const draw=()=>{
-      const goal=Math.round(state.done.filter(Boolean).length/lessons.length*100),from=shown,id=++run,t0=performance.now();
-      if(still)return paint(goal);
-      const step=t=>{if(signal.aborted||id!==run)return;const k=Math.min(1,Math.max(0,(t-t0)/600));paint(from+(goal-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};
-      requestAnimationFrame(step)};
-    paint(0);bus.addEventListener("lesson",draw,{signal});draw()}},
-  pay:{name:"Payment",mount:el=>{
-    el.innerHTML='<div>Certificate</div><button class="pay">Pay (demo)</button>';
-    const b=el.querySelector("button");b.onclick=()=>{b.textContent="Paid (demo)";b.disabled=true}}}
-};
-const host=$("#host"),say=$("#say"),ids=Object.keys(modules),broken=new Set(),live={};
-const modEl=id=>$("#m-"+id);
-function sendPacket(from){
-  const to=modEl("progress");
-  if(still||broken.has("progress")||!to.classList.contains("in"))return;
-  const h=host.getBoundingClientRect(),a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
-  const x=r=>r.left-h.left+r.width/2,y=r=>r.top-h.top+r.height/2;
-  const p=document.createElement("i");p.className="packet";host.append(p);
-  return p.animate([{transform:`translate(${x(a)}px,${y(a)}px) scale(.4)`},{transform:`translate(${(x(a)+x(b))/2}px,${(y(a)+y(b))/2-46}px) rotate(180deg) scale(1.3)`},{transform:`translate(${x(b)}px,${y(b)}px) rotate(360deg) scale(.6)`}],{duration:520,easing:"ease-in-out"}).finished.catch(()=>{}).then(()=>p.remove());
-}
-function render(id){
-  const m=modules[id],root=modEl(id);
-  live[id]?.abort();live[id]=new AbortController();
-  const out=root.querySelector(".out"),btn=root.querySelector("header button");out.replaceChildren();
-  try{
-    if(broken.has(id))throw new Error(m.name+" failed to load");
-    m.mount(out,live[id].signal);root.classList.remove("down");
-  }catch(e){root.classList.add("down");out.textContent=e.message}
-  btn.textContent=broken.has(id)?"Restore":"Break";
-  btn.setAttribute("aria-label",btn.textContent+" "+m.name);
-}
-async function snapIn(id){
-  const el=modEl(id);el.classList.remove("in");void el.offsetWidth;
-  render(id);el.classList.add("in");
-}
-ids.forEach(id=>{
-  const slot=document.createElement("div");slot.className="slot";slot.style.gridArea=id;
-  slot.innerHTML=`<div class="mod" id="m-${id}"><header><span>${modules[id].name}</span><button></button></header><div class="out"></div></div>`;
-  host.append(slot);render(id);
-  const root=modEl(id),btn=root.querySelector("header button");
-  root.addEventListener("animationend",()=>root.classList.remove("crash"));
-  btn.onclick=()=>{
-    if(broken.has(id)){broken.delete(id);snapIn(id);btn.focus({preventScroll:true});
-      say.textContent=modules[id].name+" is back"+(id==="progress"?", and caught up with the lessons you ticked.":".")}
-    else{broken.add(id);render(id);root.classList.add("crash");
-      const up=ids.length-broken.size;
-      say.textContent=modules[id].name+" is down. "+(up?up+" of 4 modules are still running.":"Every module is down, but the host page is still running.")}
-  }});
-
-// The editor types the code that assembles the page
-const code=[['<span class="kw">const</span> host = <span class="fn">createHost</span>(<span class="st">"course"</span>);'],
-  ...ids.map(id=>[`host.<span class="fn">mount</span>(${modules[id].name.toLowerCase()});`,id])];
-const editor=$("#editor");let playing=0;
-async function typeInto(line,html){
-  const full=document.createElement("div");full.innerHTML=html;
-  const caret=document.createElement("i");caret.className="caret";line.append(caret);
-  for(const n of [...full.childNodes]){
-    const target=n.nodeType===3?document.createTextNode(""):n.cloneNode(false);
-    caret.before(target);
-    for(const ch of n.textContent){target.textContent+=ch;await wait(ch===" "?10:24)}
+// ---- System diagram: a request travelling through the parts I work on ----
+const nodes={ // x, y, width, height, label, status
+  signin:[16,34,132,76,"Sign in","Signed out"],courses:[164,34,132,76,"Courses","Empty"],pay:[312,34,132,76,"Payment","Unpaid"],
+  api:[155,198,150,70,"API","Node.js"],
+  sso:[16,346,132,70,"SSO","OAuth"],db:[164,346,132,70,"Database","MongoDB"],gate:[312,346,132,70,"Gateway","Payments"]};
+const edges={"signin-sso":"M50 110V346","signin-api":"M112 110V219H155","courses-api":"M230 110V198","pay-api":"M378 110V219H305",
+  "api-sso":"M155 247H112V346","api-db":"M230 268V346","api-gate":"M305 247H378V346"};
+const flows=[
+ {name:"SSO login",color:"--mint",end:["signin","Signed in"],proof:"I implemented SSO integrations with Moodle at Guni SMS, and work on authentication flows at MRCC.",steps:[
+  ["signin","sso","The sign-in module sends the user to the SSO provider."],
+  ["sso","signin","The provider verifies the user and returns a one-time code."],
+  ["signin","api","The code goes to the API."],
+  ["api","sso","The API exchanges the code for a token."],
+  ["sso","api","The token is valid, so the API starts a session."],
+  ["api","signin","The user is signed in."]]},
+ {name:"Load a course",color:"--sky",end:["courses","Loaded"],proof:"I build React.js and TypeScript frontends for enterprise learning platforms at MRCC.",steps:[
+  ["courses","api","The courses module asks the API for a course."],
+  ["api","db","The API looks it up in the database."],
+  ["db","api","The database returns the lessons."],
+  ["api","courses","React renders the course, and TanStack Query caches it."]]},
+ {name:"Take a payment",color:"--rose",end:["pay","Paid"],proof:"I integrated payment gateways at Guni SMS and Esferasoft Solutions.",steps:[
+  ["pay","api","The payment module asks the API to create an order."],
+  ["api","gate","The API passes the order to the payment gateway."],
+  ["gate","api","The gateway confirms the payment to the API."],
+  ["api","pay","The page shows the payment as complete."]]}];
+const sys=$("#sys"),NS="http://www.w3.org/2000/svg",caption=$("#caption"),pauseBtn=$("#pause");
+const svg=(tag,attrs,parent=sys)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e};
+svg("rect",{class:"shell",x:1,y:1,width:458,height:124});
+svg("text",{x:230,y:23,class:"sub"}).textContent="React app, split into microfrontends";
+const paths={};for(const k in edges)paths[k]=svg("path",{class:"edge",d:edges[k]});
+const trails=svg("g",{}),els={};
+Object.entries(nodes).forEach(([id,[x,y,w,h,label,sub]],i)=>{
+  const g=svg("g",{class:"node",style:`--i:${i};--dx:${rand(-90,90)}px;--dy:${rand(-90,60)}px;--r:${rand(-16,16)}deg`});
+  svg("rect",{x,y,width:w,height:h},g);
+  svg("text",{x:x+w/2,y:y+h/2-4},g).textContent=label;
+  const st=svg("text",{x:x+w/2,y:y+h/2+18,class:"sub"},g);st.textContent=sub;els[id]={g,st};
+});
+const packet=svg("rect",{class:"packet",x:-9,y:-9,width:18,height:18,visibility:"hidden"});
+let run=0,paused=false,seen=true;
+// Runs fn(0..1) over ms, holding still while paused or off screen. Resolves false if another flow started.
+const over=(ms,me,fn)=>new Promise(ok=>{let done=0,last=performance.now();requestAnimationFrame(function f(t){
+  if(me!==run)return ok(false);
+  if(!paused&&seen)done+=Math.min(50,Math.max(0,t-last));last=t;
+  const k=Math.min(1,done/ms);fn&&fn(k);k<1?requestAnimationFrame(f):ok(true)})});
+function edgeFor(a,b){const fwd=paths[a+"-"+b];return fwd?[fwd,false]:[paths[b+"-"+a],true]}
+const heat=(...ids)=>Object.entries(els).forEach(([id,e])=>e.g.classList.toggle("hot",ids.includes(id)));
+const buttons=flows.map((f,i)=>{const b=document.createElement("button");b.textContent=f.name;b.style.setProperty("--c",`var(${f.color})`);
+  b.onclick=()=>{caption.setAttribute("aria-live","polite");setPaused(false);start(i)};$("#flows").append(b);return b});
+function setPaused(p){paused=p;pauseBtn.textContent=p?"Play":"Pause"}
+pauseBtn.onclick=()=>setPaused(!paused);
+async function start(i,delay=0){
+  const me=++run,f=flows[i];
+  buttons.forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+  sys.style.setProperty("--c",`var(${f.color})`);$("#proof").textContent=f.proof;
+  trails.replaceChildren();packet.setAttribute("visibility","hidden");heat();
+  Object.keys(nodes).forEach(id=>els[id].st.textContent=nodes[id][5]);
+  const [endId,endText]=f.end;
+  if(still){ // reduced motion: show the finished flow as text
+    f.steps.forEach(([a,b])=>svg("path",{class:"trail",d:edgeFor(a,b)[0].getAttribute("d")},trails));
+    heat(endId);els[endId].st.textContent=endText;caption.textContent=f.steps.map(x=>x[2]).join(" ");return}
+  caption.textContent=f.steps[0][2];heat(f.steps[0][0]);
+  if(!await over(500+delay,me))return;
+  for(const [a,b,words] of f.steps){
+    caption.textContent=words;heat(a);trails.replaceChildren();
+    const [p,back]=edgeFor(a,b),L=p.getTotalLength();
+    const trail=svg("path",{class:"trail",d:p.getAttribute("d"),"stroke-dasharray":L+" "+L},trails);
+    packet.setAttribute("visibility","visible");
+    const ok=await over(850,me,k=>{
+      const e=k<.5?2*k*k:1-(2-2*k)**2/2,q=p.getPointAtLength(L*(back?1-e:e));
+      packet.setAttribute("transform",`translate(${q.x} ${q.y}) rotate(${e*180})`);
+      trail.setAttribute("stroke-dashoffset",back?-L*(1-e):L*(1-e))});
+    if(!ok)return;
+    packet.setAttribute("visibility","hidden");heat(b);
+    els[b].g.animate([{scale:1},{scale:1.09},{scale:1}],{duration:320,easing:"ease-out"});
+    if(words===f.steps.at(-1)[2])els[endId].st.textContent=endText;
+    if(!await over(1250,me))return;
   }
-  caret.remove();
+  if(!await over(1600,me))return;
+  caption.removeAttribute("aria-live");start((i+1)%flows.length);
 }
-async function play(){
-  const me=++playing;broken.clear();editor.replaceChildren();
-  ids.forEach(id=>{modEl(id).classList.remove("in","crash");render(id)});
-  for(const [html,id] of code){
-    const line=document.createElement("div");editor.append(line);
-    if(still)line.innerHTML=html;else{await typeInto(line,html);if(me!==playing)return;await wait(90);if(me!==playing)return}
-    if(id)snapIn(id);
-  }
-}
-$("#replay").onclick=()=>{say.textContent="Try it: tick a lesson, or break a module. The others keep working.";play()};
-if(still)$("#replay").hidden=true;
-play();
+if(still)pauseBtn.hidden=true;
+new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe(sys);
+start(0,900);
 
 // ---- Background tiles: light up around the pointer, plus a few at random ----
 if(!still){
@@ -316,20 +301,52 @@ new ResizeObserver(buildGraph).observe(log);
 let queued=false;
 addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;drawGraph()})}},{passive:true});
 
-// ---- Skills snap into place ----
+// ---- Skills: flip into place, then react to the pointer ----
+const skillBox=$(".skills"),chips=$$(".skills dd span");
+const usedAt={"React.js":"MRCC and Esferasoft","TypeScript":"MRCC","JavaScript (ES6+)":"MRCC","Angular":"Esferasoft","Microfrontends":"MRCC","reusable components":"MRCC",
+  "Node.js":"Guni SMS and Esferasoft","PHP":"Esferasoft","Laravel":"Esferasoft","MySQL":"Esferasoft","MongoDB":"Guni SMS","Single sign-on":"Guni SMS",
+  "payment gateways":"Guni SMS and Esferasoft","third-party APIs":"Guni SMS and Esferasoft","Moodle themes":"Guni SMS","Moodle plugins":"Guni SMS","Ionic":"Esferasoft"};
+const tip=document.createElement("div");tip.id="tip";tip.setAttribute("aria-hidden","true");$("#skills").style.position="relative";$("#skills").append(tip);
 $$(".skills dd").forEach(dd=>{
-  [...dd.children].forEach((c,i)=>c.style.cssText=`--i:${i};--dx:${rand(-60,60)}px;--dy:${rand(-40,50)}px;--r:${rand(-18,18)}deg`);
-  onSeen(dd,()=>dd.classList.add("on"),0)});
+  dd.previousElementSibling.style.setProperty("--c",dd.style.getPropertyValue("--c"));
+  [...dd.children].forEach((c,i)=>{c.style.cssText=`--i:${i};--dx:${rand(-90,140)}px;--dy:${rand(-70,90)}px;--r:${rand(-30,30)}deg`});
+  onSeen(dd,async()=>{dd.classList.add("on");if(!still)await wait(850+dd.children.length*80);dd.classList.add("ready")},0)});
+let hotChip=null;
+function setHot(c){
+  if(c===hotChip)return;
+  if(hotChip){hotChip.classList.remove("hot");hotChip.parentElement.classList.remove("here");hotChip.parentElement.previousElementSibling.classList.remove("here")}
+  hotChip=c;skillBox.classList.toggle("busy",!!c);tip.classList.remove("show");
+  if(!c)return;
+  c.classList.add("hot");c.parentElement.classList.add("here");c.parentElement.previousElementSibling.classList.add("here");
+  const at=usedAt[c.textContent];if(!at)return;
+  tip.textContent="Used at "+at;
+  const s=$("#skills").getBoundingClientRect(),d=skillBox.getBoundingClientRect(),cx=d.left-s.left+c.offsetLeft+c.offsetWidth/2,w=tip.offsetWidth;
+  tip.style.transform=`translate(${Math.max(8,Math.min(s.width-w-8,cx-w/2))}px,${d.top-s.top+c.offsetTop-tip.offsetHeight-13}px)`;
+  tip.classList.add("show");
+}
+// Chips near the pointer grow and lean away; positions use layout, so the effect never feeds back into itself
+function react(e){
+  const over=e.target.closest(".skills dd.ready span");setHot(over);
+  if(still)return;
+  const d=skillBox.getBoundingClientRect(),x=e.clientX-d.left,y=e.clientY-d.top;
+  for(const c of chips){
+    const dx=c.offsetLeft+c.offsetWidth/2-x,dy=c.offsetTop+c.offsetHeight/2-y,edge=Math.max(0,Math.abs(dx)-c.offsetWidth/2),near=Math.max(0,1-Math.hypot(edge,dy)/120),st=c.style;
+    if(c===over){st.setProperty("--s",1.16);st.setProperty("--mx","0px");st.setProperty("--my","-3px");st.setProperty("--tilt",Math.max(-16,Math.min(16,dy))+"deg")}
+    else{st.setProperty("--s",1+near*.05);st.setProperty("--mx",Math.sign(dx)*near*8+"px");st.setProperty("--my",Math.sign(dy)*near*(Math.abs(dy)>20?5:0)+"px");st.setProperty("--tilt","0deg")}
+  }
+}
+function calm(){setHot(null);chips.forEach(c=>["--s","--mx","--my","--tilt"].forEach(p=>c.style.removeProperty(p)))}
+skillBox.addEventListener("pointermove",react);skillBox.addEventListener("pointerdown",react);
+skillBox.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")calm()});
+document.addEventListener("pointerdown",e=>{if(!skillBox.contains(e.target))calm()});
 
 // ---- Terminal ----
 const out=$("#out"),cmd=$("#cmd");
-const text=q=>$$(q).map(e=>e.textContent.trim());
 const print=(content,cls)=>{const d=document.createElement("div");if(cls)d.className=cls;d.append(...[].concat(content));out.append(d);out.scrollTop=out.scrollHeight};
 const commands={
   help:()=>"Commands: "+Object.keys(commands).join(", "),
   whoami:()=>"Rahul Singh Dangwal\nFrontend engineer, 8+ years, React.js and TypeScript\nIndia, open to relocating to Dubai",
   experience:()=>jobs.map(j=>{const s=j.querySelectorAll("span");return j.querySelector("h3").textContent+"\n  "+s[0].textContent+", "+s[1].textContent}).join("\n"),
-  projects:()=>text("#projects h3").join("\n"),
   skills:()=>$$(".skills dt").map(t=>t.textContent+": "+[...t.nextElementSibling.children].map(c=>c.textContent).join(", ")).join("\n"),
   contact:()=>links.length?links.flatMap(l=>[anchor(l),"  "]):"Contact links have not been added yet.",
   clear:()=>{out.replaceChildren()}
